@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murad's World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #faf8f4;
+    --dark: #1a1a1a;
+    --accent: #c8793a;
+    --muted: #8a8680;
+    --border: #e8e4dd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--dark); }
+
+  /* ===== PAGES ===== */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    max-width: 900px;
+    margin: 90px auto 60px;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .btn:hover { background: var(--accent); }
+
+  .hero-visual {
+    background: var(--border);
+    height: 360px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f0ebe0 0%, #e8dfd0 100%);
+  }
+
+  .hero-visual span { position: relative; z-index: 1; }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== POSTS GRID ===== */
+  .section {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 0 48px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+  }
+
+  .section-link {
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .post-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  }
+
+  .post-thumb {
+    height: 180px;
+    background: linear-gradient(135deg, #f0ebe0, #e8dfd0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+
+  .post-body { padding: 20px; }
+
+  .post-category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .post-excerpt {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+  }
+
+  /* ===== ABOUT PAGE ===== */
+  .about-wrap {
+    max-width: 680px;
+    margin: 80px auto;
+    padding: 0 48px;
+  }
+
+  .about-wrap .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .about-wrap .page-subtitle {
+    color: var(--accent);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+  }
+
+  .about-wrap p {
+    color: #444;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+
+  .about-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  .about-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  /* ===== CONTACT PAGE ===== */
+  .contact-wrap {
+    max-width: 680px;
+    margin: 80px auto;
+    padding: 0 48px;
+  }
+
+  .contact-wrap .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .contact-wrap .page-subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 48px;
+  }
+
+  .contact-list { list-style: none; }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--dark);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .contact-list a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .contact-list a:hover { color: var(--accent); }
+
+  /* ===== POSTS PAGE ===== */
+  .posts-page { max-width: 900px; margin: 80px auto; padding: 0 48px; }
+
+  .posts-page .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  .post-list-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .post-list-item:hover { opacity: 0.75; }
+
+  .post-list-thumb {
+    height: 90px;
+    background: linear-gradient(135deg, #f0ebe0, #e8dfd0);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .post-list-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .post-list-excerpt {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 60px;
+  }
+
+  footer strong { color: var(--dark); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { font-size: 0.78rem; }
+    .hero { grid-template-columns: 1fr; margin: 40px auto; padding: 0 20px; gap: 32px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero-visual { height: 220px; }
+    .section, .divider { padding: 0 20px; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .about-wrap, .contact-wrap, .posts-page { padding: 0 20px; margin: 48px auto; }
+    footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">Murad's <span>World</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('posts')">Posts</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="home" class="page active">
+
+  <div class="hero">
+    <div>
+      <span class="hero-tag">Welcome to my world</span>
+      <h1>Stories from <em>everyday</em> life</h1>
+      <p>Travel, thoughts, experiences — everything that makes life worth writing about.</p>
+      <a class="btn" onclick="showPage('posts')">Read Posts →</a>
+    </div>
+    <div class="hero-visual"><span>✍️</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Latest Posts</h2>
+      <a class="section-link" onclick="showPage('posts')">All posts →</a>
+    </div>
+    <div class="posts-grid">
+
+      <div class="post-card">
+        <div class="post-thumb">🌄</div>
+        <div class="post-body">
+          <div class="post-category">Travel</div>
+          <div class="post-title">A Day I Will Never Forget</div>
+          <div class="post-excerpt">Sometimes a single day changes how you see the world. This is one of those days.</div>
+          <div class="post-meta"><span>June 7, 2026</span><span>3 min read</span></div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-thumb">💭</div>
+        <div class="post-body">
+          <div class="post-category">Thoughts</div>
+          <div class="post-title">Why I Started Writing Online</div>
+          <div class="post-excerpt">Writing is thinking. And sometimes sharing your thoughts changes everything.</div>
+          <div class="post-meta"><span>June 1, 2026</span><span>2 min read</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== POSTS PAGE ========== -->
+<div id="posts" class="page">
+  <div class="posts-page">
+    <h1 class="page-title">All Posts</h1>
+
+    <div class="post-list-item">
+      <div class="post-list-thumb">🌄</div>
+      <div>
+        <div class="post-category">Travel</div>
+        <div class="post-list-title">A Day I Will Never Forget</div>
+        <div class="post-list-excerpt">Sometimes a single day changes how you see the world...</div>
+        <div class="post-meta"><span>June 7, 2026</span><span>3 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-list-item">
+      <div class="post-list-thumb">💭</div>
+      <div>
+        <div class="post-category">Thoughts</div>
+        <div class="post-list-title">Why I Started Writing Online</div>
+        <div class="post-list-excerpt">Writing is thinking. And sometimes sharing changes everything...</div>
+        <div class="post-meta"><span>June 1, 2026</span><span>2 min read</span></div>
+      </div>
+    </div>
+
+    <div class="post-list-item">
+      <div class="post-list-thumb">📖</div>
+      <div>
+        <div class="post-category">Personal</div>
+        <div class="post-list-title">My Journey as a Student</div>
+        <div class="post-list-excerpt">Life as a Bangla Honours student is more than just books...</div>
+        <div class="post-meta"><span>May 20, 2026</span><span>4 min read</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div id="about" class="page">
+  <div class="about-wrap">
+    <h1 class="page-title">About Me</h1>
+    <p class="page-subtitle">Student. Writer. Explorer.</p>
+    <p>
+      Hi, I'm <strong>Md Murad Hossain</strong> — a student of Honours (Department of Bangla) at National University of Bangladesh. This blog is my little corner of the internet where I share stories, thoughts, and experiences.
+    </p>
+    <p>
+      I believe every day has something worth writing about. Whether it's a trip to a new place, a random thought at midnight, or just a simple moment that meant something — I want to capture it all here.
+    </p>
+    <hr class="about-divider">
+    <h3>A Few Things About Me</h3>
+    <p>📚 Studying Bangla Literature at National University</p>
+    <p>✍️ Love writing and sharing stories</p>
+    <p>🌍 Curious about the world and people</p>
+    <p>💻 Learning web development (HTML & CSS)</p>
+  </div>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div id="contact" class="page">
+  <div class="contact-wrap">
+    <h1 class="page-title">Get in Touch</h1>
+    <p class="page-subtitle">Feel free to reach out — I'd love to hear from you.</p>
+
+    <ul class="contact-list">
+      <li>
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <a href="mailto:mdmuraadhossaain@gmail.com">mdmuraadhossaain@gmail.com</a>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">📘</div>
+        <div>
+          <div class="contact-label">Facebook</div>
+          <a href="https://www.facebook.com/murad.hossain40?mibextid=ZbWKwL" target="_blank">Facebook Profile</a>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <a href="https://www.instagram.com/murad_hossaain" target="_blank">@murad_hossaain</a>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <a href="https://www.linkedin.com/in/muradhossaain" target="_blank">muradhossaain</a>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">🐦</div>
+        <div>
+          <div class="contact-label">X (Twitter)</div>
+          <a href="https://x.com/Murad_Hossain10" target="_blank">@Murad_Hossain10</a>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <a href="https://wa.me/qr/AN3C2LVXS46SA1" target="_blank">Chat on WhatsApp</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Murad's World</strong> &nbsp;·&nbsp; © 2026 Md Murad Hossain &nbsp;·&nbsp; All rights reserved
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+  </html>
