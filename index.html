@@ -1,614 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html lang="en">
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Murad's World</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --cream: #faf8f4;
-    --dark: #1a1a1a;
-    --accent: #c8793a;
-    --muted: #8a8680;
-    --border: #e8e4dd;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-    line-height: 1.7;
-  }
-
-  /* ===== NAVBAR ===== */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 48px;
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--dark);
-    text-decoration: none;
-    letter-spacing: -0.5px;
-  }
-
-  .nav-logo span { color: var(--accent); }
-
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-
-  .nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--dark); }
-
-  /* ===== PAGES ===== */
-  .page { display: none; animation: fadeIn 0.4s ease; }
-  .page.active { display: block; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== HERO ===== */
-  .hero {
-    max-width: 900px;
-    margin: 90px auto 60px;
-    padding: 0 48px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-
-  .hero-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 4px 12px;
-    border-radius: 2px;
-    margin-bottom: 20px;
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.2rem;
-    line-height: 1.15;
-    letter-spacing: -1px;
-    margin-bottom: 20px;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .hero p {
-    color: var(--muted);
-    font-size: 1.05rem;
-    margin-bottom: 32px;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--dark);
-    color: white;
-    padding: 12px 28px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    border: none;
-    transition: background 0.2s;
-  }
-
-  .btn:hover { background: var(--accent); }
-
-  .hero-visual {
-    background: var(--border);
-    height: 360px;
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 5rem;
-    color: var(--muted);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-visual::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, #f0ebe0 0%, #e8dfd0 100%);
-  }
-
-  .hero-visual span { position: relative; z-index: 1; }
-
-  /* ===== DIVIDER ===== */
-  .divider {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 48px;
-    border-top: 1px solid var(--border);
-  }
-
-  /* ===== POSTS GRID ===== */
-  .section {
-    max-width: 900px;
-    margin: 60px auto;
-    padding: 0 48px;
-  }
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 36px;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    letter-spacing: -0.5px;
-  }
-
-  .section-link {
-    font-size: 0.85rem;
-    color: var(--accent);
-    text-decoration: none;
-    cursor: pointer;
-    font-weight: 500;
-  }
-
-  .posts-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
-  }
-
-  .post-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-    cursor: pointer;
-  }
-
-  .post-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
-  }
-
-  .post-thumb {
-    height: 180px;
-    background: linear-gradient(135deg, #f0ebe0, #e8dfd0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.5rem;
-  }
-
-  .post-body { padding: 20px; }
-
-  .post-category {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 8px;
-  }
-
-  .post-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    line-height: 1.4;
-    margin-bottom: 10px;
-  }
-
-  .post-excerpt {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-bottom: 16px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .post-meta {
-    font-size: 0.78rem;
-    color: var(--muted);
-    display: flex;
-    gap: 12px;
-  }
-
-  /* ===== ABOUT PAGE ===== */
-  .about-wrap {
-    max-width: 680px;
-    margin: 80px auto;
-    padding: 0 48px;
-  }
-
-  .about-wrap .page-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-  }
-
-  .about-wrap .page-subtitle {
-    color: var(--accent);
-    font-style: italic;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    margin-bottom: 36px;
-  }
-
-  .about-wrap p {
-    color: #444;
-    font-size: 1.05rem;
-    margin-bottom: 20px;
-  }
-
-  .about-divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 36px 0;
-  }
-
-  .about-wrap h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    margin-bottom: 16px;
-  }
-
-  /* ===== CONTACT PAGE ===== */
-  .contact-wrap {
-    max-width: 680px;
-    margin: 80px auto;
-    padding: 0 48px;
-  }
-
-  .contact-wrap .page-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-  }
-
-  .contact-wrap .page-subtitle {
-    color: var(--muted);
-    font-size: 1rem;
-    margin-bottom: 48px;
-  }
-
-  .contact-list { list-style: none; }
-
-  .contact-list li {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .contact-icon {
-    width: 42px;
-    height: 42px;
-    background: var(--dark);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-
-  .contact-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 2px;
-  }
-
-  .contact-list a {
-    color: var(--dark);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
-
-  .contact-list a:hover { color: var(--accent); }
-
-  /* ===== POSTS PAGE ===== */
-  .posts-page { max-width: 900px; margin: 80px auto; padding: 0 48px; }
-
-  .posts-page .page-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    letter-spacing: -1px;
-    margin-bottom: 48px;
-  }
-
-  .post-list-item {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 24px;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-
-  .post-list-item:hover { opacity: 0.75; }
-
-  .post-list-thumb {
-    height: 90px;
-    background: linear-gradient(135deg, #f0ebe0, #e8dfd0);
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-  }
-
-  .post-list-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-
-  .post-list-excerpt {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  /* ===== FOOTER ===== */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 48px;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: 60px;
-  }
-
-  footer strong { color: var(--dark); }
-
-  /* ===== MOBILE ===== */
-  @media (max-width: 640px) {
-    nav { padding: 16px 20px; }
-    .nav-links { gap: 20px; }
-    .nav-links a { font-size: 0.78rem; }
-    .hero { grid-template-columns: 1fr; margin: 40px auto; padding: 0 20px; gap: 32px; }
-    .hero h1 { font-size: 2.2rem; }
-    .hero-visual { height: 220px; }
-    .section, .divider { padding: 0 20px; }
-    .posts-grid { grid-template-columns: 1fr; }
-    .about-wrap, .contact-wrap, .posts-page { padding: 0 20px; margin: 48px auto; }
-    footer { padding: 20px; }
-  }
-</style>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:blog.pageTitle/></title>
+  <link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&amp;family=Noto+Serif+Bengali:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+    :root {
+      --white: #ffffff;
+      --cream: #f8fdf5;
+      --green-dark: #1a4a2e;
+      --green-mid: #2d6e47;
+      --green-light: #4a9e6b;
+      --green-pale: #e8f5ee;
+      --green-border: #c8e6d4;
+      --text-dark: #1c2e22;
+      --text-mid: #3d5c47;
+      --text-muted: #7a9e85;
+      --accent: #b5541a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Hind Siliguri', sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.8; }
+    #header-wrapper { background: var(--green-dark); border-bottom: 4px solid var(--green-light); padding: 0; }
+    .header-inner { max-width: 1000px; margin: 0 auto; padding: 36px 40px 28px; text-align: center; }
+    .header-ornament { font-size: 1.1rem; color: var(--green-light); letter-spacing: 6px; margin-bottom: 10px; font-weight: 300; }
+    #header h1 { font-family: 'Noto Serif Bengali', serif; font-size: 3.2rem; font-weight: 700; color: #ffffff; letter-spacing: 2px; line-height: 1.2; margin-bottom: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    #header h1 a { color: inherit; text-decoration: none; }
+    #header .description { font-family: 'Hind Siliguri', sans-serif; font-size: 1rem; color: var(--green-border); font-weight: 300; letter-spacing: 1px; }
+    #navbar-wrapper { background: var(--green-mid); border-bottom: 1px solid var(--green-light); }
+    .navbar-inner { max-width: 1000px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: center; gap: 0; }
+    .navbar-inner a { color: #e8f5ee; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 14px 24px; display: inline-block; transition: background 0.2s, color 0.2s; letter-spacing: 0.5px; }
+    .navbar-inner a:hover { background: var(--green-dark); color: #ffffff; }
+    #outer-wrapper { max-width: 1000px; margin: 36px auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 300px; gap: 36px; }
+    .post { background: var(--white); border: 1px solid var(--green-border); border-radius: 6px; margin-bottom: 32px; overflow: hidden; transition: box-shadow 0.2s; }
+    .post:hover { box-shadow: 0 6px 24px rgba(26,74,46,0.1); }
+    .post-thumbnail img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+    .post-body-inner { padding: 28px 32px; }
+    .post-label { display: inline-block; background: var(--green-pale); color: var(--green-mid); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 10px; border-radius: 2px; margin-bottom: 12px; text-decoration: none; }
+    .post-title { font-family: 'Noto Serif Bengali', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.4; margin-bottom: 12px; color: var(--text-dark); }
+    .post-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .post-title a:hover { color: var(--green-mid); }
+    .post-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .post-meta .author { color: var(--green-mid); font-weight: 500; }
+    .post-snippet { font-size: 0.97rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 20px; }
+    .read-more { display: inline-block; border: 1.5px solid var(--green-mid); color: var(--green-mid); padding: 8px 20px; font-size: 0.82rem; font-weight: 600; text-decoration: none; letter-spacing: 0.5px; border-radius: 3px; transition: background 0.2s, color 0.2s; }
+    .read-more:hover { background: var(--green-mid); color: white; }
+    .post-body { font-size: 1.05rem; line-height: 2; color: var(--text-mid); }
+    .post-body img { max-width: 100%; border-radius: 4px; margin: 20px 0; }
+    .post-body h2, .post-body h3 { font-family: 'Noto Serif Bengali', serif; color: var(--green-dark); margin: 28px 0 12px; }
+    .post-body blockquote { border-left: 4px solid var(--green-light); padding: 12px 20px; margin: 20px 0; background: var(--green-pale); color: var(--green-dark); font-style: italic; font-family: 'Noto Serif Bengali', serif; font-size: 1.05rem; }
+    .post-divider { text-align: center; color: var(--green-light); font-size: 1.2rem; letter-spacing: 8px; margin: 8px 0 32px; }
+    .sidebar-section { background: var(--white); border: 1px solid var(--green-border); border-radius: 6px; margin-bottom: 24px; overflow: hidden; }
+    .sidebar-title { background: var(--green-dark); color: white; font-family: 'Noto Serif Bengali', serif; font-size: 1rem; font-weight: 600; padding: 12px 20px; letter-spacing: 0.5px; }
+    .sidebar-content { padding: 16px 20px; }
+    .sidebar-content p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+    .sidebar-content ul { list-style: none; }
+    .sidebar-content ul li { padding: 8px 0; border-bottom: 1px solid var(--green-border); font-size: 0.88rem; }
+    .sidebar-content ul li:last-child { border-bottom: none; }
+    .sidebar-content ul li a { color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+    .sidebar-content ul li a:hover { color: var(--green-mid); }
+    .label-list a { display: inline-block; background: var(--green-pale); color: var(--green-mid); font-size: 0.78rem; padding: 4px 10px; margin: 3px; border-radius: 2px; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+    .label-list a:hover { background: var(--green-border); }
+    #footer-wrapper { background: var(--green-dark); border-top: 4px solid var(--green-light); margin-top: 20px; }
+    .footer-inner { max-width: 1000px; margin: 0 auto; padding: 32px 40px; text-align: center; }
+    .footer-name { font-family: 'Noto Serif Bengali', serif; font-size: 1.4rem; color: white; margin-bottom: 8px; }
+    .footer-tagline { font-size: 0.85rem; color: var(--green-border); margin-bottom: 16px; }
+    .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+    .blog-pager { text-align: center; padding: 20px 0; }
+    .blog-pager a { display: inline-block; background: var(--green-mid); color: white; padding: 10px 24px; text-decoration: none; font-size: 0.85rem; border-radius: 3px; margin: 4px; transition: background 0.2s; }
+    .blog-pager a:hover { background: var(--green-dark); }
+    @media (max-width: 700px) {
+      #header h1 { font-size: 2.2rem; }
+      .header-inner { padding: 24px 20px 18px; }
+      .navbar-inner { padding: 0 10px; flex-wrap: wrap; justify-content: center; }
+      .navbar-inner a { padding: 10px 14px; font-size: 0.82rem; }
+      #outer-wrapper { grid-template-columns: 1fr; padding: 0 16px; margin: 20px auto; }
+      .post-body-inner { padding: 20px; }
+      .post-title { font-size: 1.3rem; }
+      .footer-inner { padding: 24px 20px; }
+    }
+  ]]></b:skin>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <a class="nav-logo" href="#" onclick="showPage('home')">Murad's <span>World</span></a>
-  <ul class="nav-links">
-    <li><a href="#" onclick="showPage('home')">Home</a></li>
-    <li><a href="#" onclick="showPage('posts')">Posts</a></li>
-    <li><a href="#" onclick="showPage('about')">About</a></li>
-    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- ========== HOME PAGE ========== -->
-<div id="home" class="page active">
-
-  <div class="hero">
-    <div>
-      <span class="hero-tag">Welcome to my world</span>
-      <h1>Stories from <em>everyday</em> life</h1>
-      <p>Travel, thoughts, experiences — everything that makes life worth writing about.</p>
-      <a class="btn" onclick="showPage('posts')">Read Posts →</a>
+<div id='header-wrapper'>
+  <div class='header-inner'>
+    <div class='header-ornament'>— বাংলা সাহিত্য ও জীবনের কথা —</div>
+    <div id='header'>
+      <h1><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></h1>
+      <p class='description'><data:blog.description/></p>
     </div>
-    <div class="hero-visual"><span>✍️</span></div>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="section">
-    <div class="section-header">
-      <h2 class="section-title">Latest Posts</h2>
-      <a class="section-link" onclick="showPage('posts')">All posts →</a>
-    </div>
-    <div class="posts-grid">
-
-      <div class="post-card">
-        <div class="post-thumb">🌄</div>
-        <div class="post-body">
-          <div class="post-category">Travel</div>
-          <div class="post-title">A Day I Will Never Forget</div>
-          <div class="post-excerpt">Sometimes a single day changes how you see the world. This is one of those days.</div>
-          <div class="post-meta"><span>June 7, 2026</span><span>3 min read</span></div>
-        </div>
-      </div>
-
-      <div class="post-card">
-        <div class="post-thumb">💭</div>
-        <div class="post-body">
-          <div class="post-category">Thoughts</div>
-          <div class="post-title">Why I Started Writing Online</div>
-          <div class="post-excerpt">Writing is thinking. And sometimes sharing your thoughts changes everything.</div>
-          <div class="post-meta"><span>June 1, 2026</span><span>2 min read</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-</div>
-
-<!-- ========== POSTS PAGE ========== -->
-<div id="posts" class="page">
-  <div class="posts-page">
-    <h1 class="page-title">All Posts</h1>
-
-    <div class="post-list-item">
-      <div class="post-list-thumb">🌄</div>
-      <div>
-        <div class="post-category">Travel</div>
-        <div class="post-list-title">A Day I Will Never Forget</div>
-        <div class="post-list-excerpt">Sometimes a single day changes how you see the world...</div>
-        <div class="post-meta"><span>June 7, 2026</span><span>3 min read</span></div>
-      </div>
-    </div>
-
-    <div class="post-list-item">
-      <div class="post-list-thumb">💭</div>
-      <div>
-        <div class="post-category">Thoughts</div>
-        <div class="post-list-title">Why I Started Writing Online</div>
-        <div class="post-list-excerpt">Writing is thinking. And sometimes sharing changes everything...</div>
-        <div class="post-meta"><span>June 1, 2026</span><span>2 min read</span></div>
-      </div>
-    </div>
-
-    <div class="post-list-item">
-      <div class="post-list-thumb">📖</div>
-      <div>
-        <div class="post-category">Personal</div>
-        <div class="post-list-title">My Journey as a Student</div>
-        <div class="post-list-excerpt">Life as a Bangla Honours student is more than just books...</div>
-        <div class="post-meta"><span>May 20, 2026</span><span>4 min read</span></div>
-      </div>
-    </div>
-
   </div>
 </div>
 
-<!-- ========== ABOUT PAGE ========== -->
-<div id="about" class="page">
-  <div class="about-wrap">
-    <h1 class="page-title">About Me</h1>
-    <p class="page-subtitle">Student. Writer. Explorer.</p>
-    <p>
-      Hi, I'm <strong>Md Murad Hossain</strong> — a student of Honours (Department of Bangla) at National University of Bangladesh. This blog is my little corner of the internet where I share stories, thoughts, and experiences.
-    </p>
-    <p>
-      I believe every day has something worth writing about. Whether it's a trip to a new place, a random thought at midnight, or just a simple moment that meant something — I want to capture it all here.
-    </p>
-    <hr class="about-divider">
-    <h3>A Few Things About Me</h3>
-    <p>📚 Studying Bangla Literature at National University</p>
-    <p>✍️ Love writing and sharing stories</p>
-    <p>🌍 Curious about the world and people</p>
-    <p>💻 Learning web development (HTML & CSS)</p>
+<div id='navbar-wrapper'>
+  <div class='navbar-inner'>
+    <a expr:href='data:blog.homepageUrl'>🏠 প্রচ্ছদ</a>
+    <a href='/search/label/কবিতা'>📜 কবিতা</a>
+    <a href='/search/label/গল্প'>✍️ গল্প</a>
+    <a href='/search/label/প্রবন্ধ'>📖 প্রবন্ধ</a>
+    <a href='/search/label/ভ্রমণ'>🌿 ভ্রমণ</a>
+    <a href='/search/label/জীবনকথা'>💬 জীবনকথা</a>
   </div>
 </div>
 
-<!-- ========== CONTACT PAGE ========== -->
-<div id="contact" class="page">
-  <div class="contact-wrap">
-    <h1 class="page-title">Get in Touch</h1>
-    <p class="page-subtitle">Feel free to reach out — I'd love to hear from you.</p>
+<div id='outer-wrapper'>
+  <div class='blog-posts'>
+    <b:section class='main' id='main' showaddelement='yes'>
+      <b:widget id='Blog1' locked='true' type='Blog' version='1'>
+        <b:widget-settings>
+          <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main' var='top'>
+          <b:loop values='data:posts' var='post'>
+            <div class='post'>
+              <b:if cond='data:post.featuredImage'>
+                <div class='post-thumbnail'>
+                  <a expr:href='data:post.url'>
+                    <img expr:src='data:post.featuredImage' expr:alt='data:post.title'/>
+                  </a>
+                </div>
+              </b:if>
+              <div class='post-body-inner'>
+                <b:if cond='data:post.labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a class='post-label' expr:href='data:label.url'><data:label.name/></a>
+                  </b:loop>
+                </b:if>
+                <h2 class='post-title'>
+                  <a expr:href='data:post.url'><data:post.title/></a>
+                </h2>
+                <div class='post-meta'>
+                  <span class='author'>✒️ <data:post.author/></span>
+                  <span>📅 <data:post.dateHeader/></span>
+                </div>
+                <b:if cond='data:blog.url == data:post.url'>
+                  <div class='post-body'><data:post.body/></div>
+                <b:else/>
+                  <div class='post-snippet'><data:post.snippet/></div>
+                  <a class='read-more' expr:href='data:post.url'>পুরো লেখা পড়ুন →</a>
+                </b:if>
+              </div>
+            </div>
+            <div class='post-divider'>❧ ❧ ❧</div>
+          </b:loop>
+          <div class='blog-pager'>
+            <b:if cond='data:newerPageUrl'>
+              <a expr:href='data:newerPageUrl'>← নতুন লেখা</a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a expr:href='data:olderPageUrl'>পুরনো লেখা →</a>
+            </b:if>
+          </div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+  </div>
 
-    <ul class="contact-list">
-      <li>
-        <div class="contact-icon">📧</div>
-        <div>
-          <div class="contact-label">Email</div>
-          <a href="mailto:mdmuraadhossaain@gmail.com">mdmuraadhossaain@gmail.com</a>
+  <div id='sidebar-wrapper'>
+    <div class='sidebar-section'>
+      <div class='sidebar-title'>✒️ লেখক পরিচিতি</div>
+      <div class='sidebar-content'>
+        <p>আমি <strong>মুরাদ হোসেন</strong> — জাতীয় বিশ্ববিদ্যালয়ের বাংলা বিভাগের একজন শিক্ষার্থী। সাহিত্য, জীবন আর প্রকৃতির কথা লিখি এই অক্ষরনীড়ে।</p>
+      </div>
+    </div>
+    <div class='sidebar-section'>
+      <div class='sidebar-title'>📂 বিষয়শ্রেণী</div>
+      <div class='sidebar-content'>
+        <div class='label-list'>
+          <a href='/search/label/কবিতা'>কবিতা</a>
+          <a href='/search/label/গল্প'>গল্প</a>
+          <a href='/search/label/প্রবন্ধ'>প্রবন্ধ</a>
+          <a href='/search/label/ভ্রমণ'>ভ্রমণ</a>
+          <a href='/search/label/জীবনকথা'>জীবনকথা</a>
+          <a href='/search/label/সাহিত্য-আলোচনা'>সাহিত্য আলোচনা</a>
         </div>
-      </li>
-      <li>
-        <div class="contact-icon">📘</div>
-        <div>
-          <div class="contact-label">Facebook</div>
-          <a href="https://www.facebook.com/murad.hossain40?mibextid=ZbWKwL" target="_blank">Facebook Profile</a>
-        </div>
-      </li>
-      <li>
-        <div class="contact-icon">📸</div>
-        <div>
-          <div class="contact-label">Instagram</div>
-          <a href="https://www.instagram.com/murad_hossaain" target="_blank">@murad_hossaain</a>
-        </div>
-      </li>
-      <li>
-        <div class="contact-icon">💼</div>
-        <div>
-          <div class="contact-label">LinkedIn</div>
-          <a href="https://www.linkedin.com/in/muradhossaain" target="_blank">muradhossaain</a>
-        </div>
-      </li>
-      <li>
-        <div class="contact-icon">🐦</div>
-        <div>
-          <div class="contact-label">X (Twitter)</div>
-          <a href="https://x.com/Murad_Hossain10" target="_blank">@Murad_Hossain10</a>
-        </div>
-      </li>
-      <li>
-        <div class="contact-icon">💬</div>
-        <div>
-          <div class="contact-label">WhatsApp</div>
-          <a href="https://wa.me/qr/AN3C2LVXS46SA1" target="_blank">Chat on WhatsApp</a>
-        </div>
-      </li>
-    </ul>
+      </div>
+    </div>
+    <b:section class='sidebar' id='sidebar' preferred='yes'>
+      <b:widget id='RecentPosts1' type='RecentPosts' version='1'>
+        <b:widget-settings>
+          <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+          <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+          <b:widget-setting name='title'>সাম্প্রতিক লেখা</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='sidebar-section'>
+            <div class='sidebar-title'>🕐 সাম্প্রতিক লেখা</div>
+            <div class='sidebar-content'>
+              <ul>
+                <b:loop values='data:posts' var='post'>
+                  <li><a expr:href='data:post.url'><data:post.title/></a></li>
+                </b:loop>
+              </ul>
+            </div>
+          </div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <div class='sidebar-section'>
+      <div class='sidebar-title'>📬 যোগাযোগ</div>
+      <div class='sidebar-content'>
+        <ul>
+          <li><a href='mailto:mdmuraadhossaain@gmail.com'>📧 ইমেইল</a></li>
+          <li><a href='https://www.facebook.com/murad.hossain40' target='_blank'>📘 ফেসবুক</a></li>
+          <li><a href='https://www.instagram.com/murad_hossaain' target='_blank'>📸 ইনস্টাগ্রাম</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer>
-  <strong>Murad's World</strong> &nbsp;·&nbsp; © 2026 Md Murad Hossain &nbsp;·&nbsp; All rights reserved
-</footer>
-
-<script>
-  function showPage(id) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-</script>
+<div id='footer-wrapper'>
+  <div class='footer-inner'>
+    <div class='footer-name'>অক্ষরনীড়</div>
+    <div class='footer-tagline'>— শব্দের আশ্রয়ে, সাহিত্যের ছায়ায় —</div>
+    <div class='footer-copy'>© <data:blog.title/> | সর্বস্বত্ব সংরক্ষিত | Md Murad Hossain</div>
+  </div>
+</div>
 
 </body>
-  </html>
+</html>
